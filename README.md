@@ -6,9 +6,16 @@ A [Claude Code](https://claude.com/claude-code) skill for the work left after an
 
 You can pick from:
 
-- **App**: about, setup, help and tutorial pages, open source licenses, developers, "Made with ❤️ in X", links (repository, website, developer, report a bug), support links, theming, app icon, languages, error and empty screens, privacy, permissions, data export/import/clear, statistics, update check, changelog
-- **Project**: README, LICENSE, CONTRIBUTING, code of conduct, security policy, issue templates, marketing site
-- **Automation**: CI, release and prerelease workflows for the platforms you choose, executable signing, Dependabot
+- **Pages**: About page, Setup page (first run), Help page, Tutorials
+- **Links**: Repository, Website, Developer, Report a bug
+- **Credits and legal**: Legal and open source licenses, Developer(s), Development line ("Made with ❤️ in X" or "Developed in X"), Support links (Buy Me a Coffee, GitHub Sponsors, Patreon, ...)
+- **Look and feel**: Theming, App icon, Languages, Errors and screens (error, empty, loading, offline, not found)
+- **Data and privacy**: Privacy (page and policy), Export, import and clear data, Permissions handling, In-app statistics
+- **Updates and web**: Check for updates, Changelog, Marketing site
+- **Project files**: README, LICENSE, CONTRIBUTING.md, Code of conduct, SECURITY.md, Issue and PR templates
+- **Automation**: CI, Release workflow, Prerelease workflow for the platforms you choose, Executable signing, Dependabot
+
+It also asks in which scheme to add them: one commit per feature on a new branch, one pull request per feature, one pull request for everything, or leave changes uncommitted. Only what you select is built.
 
 ## Install
 
