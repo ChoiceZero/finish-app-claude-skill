@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="finish-app logo: a finish flag">
-  <rect width="160" height="160" rx="34" fill="#1f5c4d"/>
-  <path d="M44 28h72v72H44z" fill="#fff8e7"/>
-  <path d="M44 28h24v24h-24z M92 28h24v24h-24z M68 52h24v24h-24z M44 76h24v24h-24z M92 76h24v24h-24z" fill="#16211e"/>
-  <path d="M40 24v112" stroke="#f2b84b" stroke-width="8" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="finish-app logo: a check mark that flies a finish flag">
+  <rect width="160" height="160" rx="36" fill="#ffb52e"/>
+  <path d="M92.0 28.0 95.1 26.1 98.2 24.5 101.4 23.4 104.5 23.0 107.6 23.4 110.8 24.5 113.9 26.1 117.0 28.0 120.1 29.9 123.2 31.5 126.4 32.6 129.5 33.0 132.6 32.6 135.8 31.5 138.9 29.9 142.0 28.0 123.2 78.0 120.1 79.9 117.0 81.5 113.9 82.6 110.8 83.0 107.6 82.6 104.5 81.5 101.4 79.9 98.2 78.0 95.1 76.1 92.0 74.5 88.9 73.4 85.8 73.0 82.6 73.4 79.5 74.5 76.4 76.1 73.2 78.0z" fill="#fffaf0"/>
+  <path d="M117.0 28.0 120.1 29.9 123.2 31.5 126.4 32.6 129.5 33.0 132.6 32.6 135.8 31.5 138.9 29.9 142.0 28.0 132.6 53.0 129.5 54.9 126.4 56.5 123.2 57.6 120.1 58.0 117.0 57.6 113.9 56.5 110.8 54.9 107.6 53.0zM82.6 53.0 85.8 51.1 88.9 49.5 92.0 48.4 95.1 48.0 98.2 48.4 101.4 49.5 104.5 51.1 107.6 53.0 98.2 78.0 95.1 76.1 92.0 74.5 88.9 73.4 85.8 73.0 82.6 73.4 79.5 74.5 76.4 76.1 73.2 78.0z" fill="#17211f"/>
+  <path d="M24 92l31 38L93 28" fill="none" stroke="#17211f" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
