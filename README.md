@@ -46,6 +46,11 @@ python3 tests/test_release.py
 
 [Unax Martinez Llorente (ChoiceZero)](https://github.com/ChoiceZero)
 
+## Support
+
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-bf3989?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/ChoiceZero)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ChoiceZero)
+
 ## License
 
 [MIT](LICENSE)
