@@ -1,3 +1,5 @@
+<img src="assets/logo.svg" alt="" width="96">
+
 # finish-app
 
 A [Claude Code](https://claude.com/claude-code) skill for the work left after an app works. It inspects your project, asks with checkboxes what to add, and builds only that.

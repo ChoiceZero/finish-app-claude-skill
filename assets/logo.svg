@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="finish-app logo: a finish flag">
+  <rect width="160" height="160" rx="34" fill="#1f5c4d"/>
+  <path d="M44 28h72v72H44z" fill="#fff8e7"/>
+  <path d="M44 28h24v24h-24z M92 28h24v24h-24z M68 52h24v24h-24z M44 76h24v24h-24z M92 76h24v24h-24z" fill="#16211e"/>
+  <path d="M40 24v112" stroke="#f2b84b" stroke-width="8" stroke-linecap="round"/>
+</svg>
