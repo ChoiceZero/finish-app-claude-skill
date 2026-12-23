@@ -11,6 +11,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 ### Changed
 - Checkboxes are now three calls, grouped by what people see, what the app does, and automation
 - "Privacy policy" became "Privacy", which includes a page in the app
+- Works in any agent harness, not only Claude Code: tool-neutral question wording, no Claude-only tool allowlist, and install steps for the shared `~/.agents/skills/` folder
 
 ### Lesson Learned
 Signing touches secrets and can fail silently, so the user adds every key themselves and a stable release stops when one is missing.

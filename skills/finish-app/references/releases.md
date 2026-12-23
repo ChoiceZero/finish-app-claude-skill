@@ -4,9 +4,9 @@ Contents: [Questions](#questions) · [Platforms](#platforms) · [Naming](#naming
 
 ## Questions
 
-Ask with `AskUserQuestion`, only for the workflows chosen, in two calls.
+Ask with your harness's question tool (multi-select checkboxes where supported), only for the workflows chosen, in two calls.
 
-**First: which platforms should the workflows build for?** Always ask, also for CI alone, even if the repo hints at an answer, unless the user already named them. If nobody can answer, use the platforms the repo already targets. Use checkboxes, two questions in one call:
+**First: which platforms should the workflows build for?** Always ask, also for CI alone, even if the repo hints at an answer, unless the user already named them. If nobody can answer, use the platforms the repo already targets. Use checkboxes, two questions in one call (or a numbered checklist if the tool has none):
 
 - Desktop and server: Windows · macOS · Linux · Docker image
 - Mobile and web: Android · iOS · Web

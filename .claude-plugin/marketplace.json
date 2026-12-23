@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "choicezero-skills",
-  "description": "Claude Code skills by ChoiceZero.",
+  "description": "Agent skills by ChoiceZero.",
   "owner": { "name": "ChoiceZero" },
   "plugins": [
     {
