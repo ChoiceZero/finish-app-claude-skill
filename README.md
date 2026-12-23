@@ -19,7 +19,7 @@ cp -r skills/finish-app ~/.claude/skills/
 Once this repo is on GitHub, it also installs as a plugin:
 
 ```bash
-claude plugin marketplace add <owner>/finish-app-claude-skill
+claude plugin marketplace add ChoiceZero/finish-app-claude-skill
 claude plugin install finish-app@choicezero-skills
 ```
 
@@ -43,6 +43,15 @@ It asks which platforms to build for: Windows, macOS, Linux, Docker, Android, iO
 ```bash
 python3 tests/test_release.py
 ```
+
+### Releasing
+
+Git tags decide the next version.
+
+1. Set the new version in `package.json` and `.claude-plugin/plugin.json`, add it to `CHANGELOG.md`, and merge.
+2. Run **Release** in the Actions tab and choose patch, minor or major. It stops if the manifests do not match.
+
+The release lists the pull requests merged since the last stable one and contains the skill as a zip.
 
 ## Developer
 
