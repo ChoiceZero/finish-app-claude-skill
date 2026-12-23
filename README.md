@@ -53,6 +53,8 @@ Git tags decide the next version.
 
 The release lists the pull requests merged since the last stable one and contains the skill as a zip.
 
+For a test version such as `1.1.1-beta.1`, run **Prerelease** instead. It needs no version change and lists the pull requests since the last prerelease.
+
 ## Developer
 
 [Unax Martinez Llorente (ChoiceZero)](https://github.com/ChoiceZero)
