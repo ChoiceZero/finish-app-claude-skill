@@ -1,8 +1,6 @@
 ---
 name: finish-app
 description: Take an app that works and add everything around it that a finished, publishable project needs. Asks with checkboxes which pieces to add, then builds them - about, help, setup and tutorial pages, licenses, credits, sponsor links, repository and bug report links, theming, app icon, languages, error screens, privacy, permissions, data export/import/clear, in-app statistics, update check, changelog, marketing site, README, CONTRIBUTING, code of conduct, CI, code signing, and release and prerelease workflows for the chosen platforms. Use it whenever the user wants to finish, polish, complete, open source, publish or launch an app, asks "what is my project missing", wants release/nightly/beta automation or signed builds, or asks for two or more of these pieces, even if they do not name the skill.
-# Pre-approved only. Everything else still works and asks as usual.
-allowed-tools: Read, Glob, Grep
 ---
 
 # Finish App
@@ -30,7 +28,7 @@ An app with no UI (CLI, library, service) has no pages. Offer the matching form:
 
 ## Step 2: Ask what to add
 
-Use `AskUserQuestion` with `multiSelect: true`. The tool takes at most 4 questions of 2 to 4 options per call, so use three calls, back to back. Put what you found in the option descriptions ("Exists, but has no install section"). Drop options that cannot apply, and drop ones that are already complete. Merge a group that shrinks to one option into a neighbour. In a group with room, add "None". In a full one, end the question with "(Other: none)".
+Use your harness's question tool with multi-select checkboxes if it has one (in Claude Code, `AskUserQuestion` with `multiSelect: true`). Ask the three groups below in three calls, back to back; if the tool allows fewer questions or options per call, split them further. Put what you found in the option descriptions ("Exists, but has no install section"). Drop options that cannot apply, and drop ones that are already complete. Merge a group that shrinks to one option into a neighbour. In a group with room, add "None". In a full one, end the question with "(Other: none)".
 
 If the user already named the pieces, do not ask for them again. Ask the scheme question from call 3 if they gave no scheme, together with the step 3 details.
 
@@ -61,11 +59,11 @@ If the user already named the pieces, do not ask for them again. Ask the scheme 
 
 The scheme answer is the user's permission to commit, and for the PR options to push. Nothing else is. Without a git repo or remote, offer only the schemes that can work.
 
-**No `AskUserQuestion` tool?** Print the same lists as a numbered `[ ]` checklist, ask for the numbers, and end your turn. In plain chat put all open questions, step 3 included, in one message with defaults marked, since each round costs the user a wait. If nobody can answer (automated run), use what the prompt states, take the recommended option for the rest, and list those assumptions in the report.
+**No multi-select question tool?** Print the same lists as a numbered `[ ]` checklist, ask for the numbers, and end your turn. In plain chat put all open questions, step 3 included, in one message with defaults marked, since each round costs the user a wait. If nobody can answer (automated run), use what the prompt states, take the recommended option for the rest, and list those assumptions in the report.
 
 ## Step 3: Ask the details
 
-Ask only for what the selection needs and the repo does not reveal. Batch up to 4 per call; free text arrives through "Other".
+Ask only for what the selection needs and the repo does not reveal. Batch up to 4 per call, or as many as the tool allows; free text arrives through "Other".
 
 | Chosen | Ask |
 |---|---|

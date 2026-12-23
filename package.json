@@ -1,8 +1,8 @@
 {
   "name": "claude-plugin-finish-app",
   "version": "1.1.0",
-  "description": "Claude Code skill that adds the missing pieces of a finished app",
-  "keywords": ["claude", "claude-code", "claude-plugin", "release", "open-source", "documentation"],
+  "description": "Agent skill that adds the missing pieces of a finished app",
+  "keywords": ["claude", "claude-code", "claude-plugin", "agent-skills", "release", "open-source", "documentation"],
   "author": "ChoiceZero",
   "license": "MIT",
   "files": ["skills", ".claude-plugin", "README.md", "LICENSE"],

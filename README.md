@@ -2,7 +2,7 @@
 
 # finish-app
 
-A [Claude Code](https://claude.com/claude-code) skill for the work left after an app works. It inspects your project, asks with checkboxes what to add, and builds only that.
+A skill for AI coding agents that adds the work left after an app works. It runs in any harness that loads `SKILL.md` skills, such as Claude Code, Codex, OpenCode, Cursor and Gemini CLI. It inspects your project, asks with checkboxes what to add, and builds only that.
 
 You can pick from:
 
@@ -19,20 +19,26 @@ It also asks in which scheme to add them: one commit per feature on a new branch
 
 ## Install
 
+Copy the `finish-app` folder into a skills directory your agent reads.
+
 ```bash
-cp -r skills/finish-app ~/.claude/skills/
+mkdir -p ~/.claude/skills ~/.agents/skills
+cp -r skills/finish-app ~/.claude/skills/            # Claude Code
+cp -r skills/finish-app ~/.agents/skills/            # Codex, Cursor, Gemini CLI, OpenCode, ...
 ```
 
-Once this repo is on GitHub, it also installs as a plugin:
+Or copy it into `.agents/skills/` or `.claude/skills/` inside a project. Claude Code also installs it as a plugin:
 
 ```bash
 claude plugin marketplace add ChoiceZero/finish-app-claude-skill
 claude plugin install finish-app@choicezero-skills
 ```
 
+The skill uses a multi-select question tool when your harness has one. Without one, it prints a numbered checklist instead.
+
 ## Use
 
-Run `/finish-app` in your project, or ask: "get this app ready to publish", "what is my project missing?", "add beta releases on every push".
+Run `/finish-app` in your project where your harness supports skill commands, or ask: "get this app ready to publish", "what is my project missing?", "add beta releases on every push".
 
 ## Releases it sets up
 
