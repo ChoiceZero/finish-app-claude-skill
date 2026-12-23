@@ -54,3 +54,7 @@ python3 tests/test_release.py
 ## License
 
 [MIT](LICENSE)
+
+---
+
+Developed in the Basque Country, Spain
