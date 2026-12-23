@@ -42,6 +42,10 @@ It asks which platforms to build for: Windows, macOS, Linux, Docker, Android, iO
 python3 tests/test_release.py
 ```
 
+## Developer
+
+[Unax Martinez Llorente (ChoiceZero)](https://github.com/ChoiceZero)
+
 ## License
 
 [MIT](LICENSE)
