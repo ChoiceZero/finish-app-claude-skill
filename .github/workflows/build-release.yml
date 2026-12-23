@@ -1,0 +1,96 @@
+name: Build and publish
+
+# Shared by release.yml and prerelease.yml, so both ship the same build.
+on:
+  workflow_call:
+    inputs:
+      channel:
+        type: string
+        required: true
+      bump:
+        type: string
+        default: patch
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      tag: ${{ steps.plan.outputs.tag }}
+      previous: ${{ steps.plan.outputs.previous }}
+      prerelease: ${{ steps.plan.outputs.prerelease }}
+      skip: ${{ steps.plan.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # all tags and history
+      - id: plan
+        env:
+          CHANNEL: ${{ inputs.channel }}
+          BUMP: ${{ inputs.bump }}
+        run: python3 .github/scripts/release.py plan --channel "$CHANNEL" --bump "$BUMP" | tee -a "$GITHUB_OUTPUT"
+
+  ci:
+    needs: plan
+    if: needs.plan.outputs.skip != 'true'
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    needs: [plan, ci]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the version in the manifests
+        # Plugin installs read plugin.json from the repo, so users only get an update if it was raised there.
+        if: inputs.channel == 'stable'
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          for file in package.json .claude-plugin/plugin.json; do
+            if [ "$(jq -r .version "$file")" != "$VERSION" ]; then
+              echo "::error file=$file::Set the version to $VERSION before you release"
+              exit 1
+            fi
+          done
+      - name: Build
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          mkdir dist
+          cp LICENSE skills/finish-app/
+          cd skills
+          zip -r "../dist/finish-app-$VERSION.zip" finish-app -x "finish-app/evals/*"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: build
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.plan.outputs.tag }}
+      PREVIOUS: ${{ needs.plan.outputs.previous }}
+      PRERELEASE: ${{ needs.plan.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v8
+        with:
+          path: release-files
+          merge-multiple: true
+      - name: Publish
+        run: |
+          python3 .github/scripts/release.py notes --tag "$TAG" --previous "$PREVIOUS" > "$RUNNER_TEMP/notes.md"
+          mapfile -d '' files < <(find release-files -type f -print0)
+          gh release create "$TAG" "${files[@]}" --target "$GITHUB_SHA" --title "$TAG" \
+            --notes-file "$RUNNER_TEMP/notes.md" --prerelease="$PRERELEASE"

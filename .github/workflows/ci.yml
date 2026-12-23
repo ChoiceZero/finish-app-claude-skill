@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  # The "ci-" prefix matters: when a release workflow calls this file, github.workflow is the caller's name.
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test the release script
+        run: python3 tests/test_release.py
+      - name: Validate the plugin
+        run: |
+          curl -fsSL https://claude.ai/install.sh | bash
+          ~/.local/bin/claude plugin validate .
+      - name: Lint the workflows and the templates
+        run: pipx run --spec actionlint-py actionlint .github/workflows/*.yml skills/finish-app/assets/workflows/*.yml

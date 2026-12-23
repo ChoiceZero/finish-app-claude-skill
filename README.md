@@ -1,3 +1,5 @@
+<img src="assets/logo.svg" alt="" width="96">
+
 # finish-app
 
 A [Claude Code](https://claude.com/claude-code) skill for the work left after an app works. It inspects your project, asks with checkboxes what to add, and builds only that.
@@ -17,7 +19,7 @@ cp -r skills/finish-app ~/.claude/skills/
 Once this repo is on GitHub, it also installs as a plugin:
 
 ```bash
-claude plugin marketplace add <owner>/finish-app-claude-skill
+claude plugin marketplace add ChoiceZero/finish-app-claude-skill
 claude plugin install finish-app@choicezero-skills
 ```
 
@@ -42,6 +44,30 @@ It asks which platforms to build for: Windows, macOS, Linux, Docker, Android, iO
 python3 tests/test_release.py
 ```
 
+### Releasing
+
+Git tags decide the next version.
+
+1. Set the new version in `package.json` and `.claude-plugin/plugin.json`, add it to `CHANGELOG.md`, and merge.
+2. Run **Release** in the Actions tab and choose patch, minor or major. It stops if the manifests do not match.
+
+The release lists the pull requests merged since the last stable one and contains the skill as a zip.
+
+For a test version such as `1.1.1-beta.1`, run **Prerelease** instead. It needs no version change and lists the pull requests since the last prerelease.
+
+## Developer
+
+[Unax Martinez Llorente (ChoiceZero)](https://github.com/ChoiceZero)
+
+## Support
+
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-bf3989?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/ChoiceZero)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ChoiceZero)
+
 ## License
 
 [MIT](LICENSE)
+
+---
+
+Developed in the Basque Country, Spain
