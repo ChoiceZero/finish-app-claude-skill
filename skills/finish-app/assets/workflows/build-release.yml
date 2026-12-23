@@ -1,0 +1,91 @@
+name: Build and publish
+
+# Shared by release.yml and prerelease.yml, so both ship the same build.
+on:
+  workflow_call:
+    inputs:
+      channel:
+        type: string
+        required: true
+      bump:
+        type: string
+        default: patch
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      tag: ${{ steps.plan.outputs.tag }}
+      previous: ${{ steps.plan.outputs.previous }}
+      prerelease: ${{ steps.plan.outputs.prerelease }}
+      skip: ${{ steps.plan.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # all tags and history
+      - id: plan
+        env:
+          CHANNEL: ${{ inputs.channel }}
+          BUMP: ${{ inputs.bump }}
+        run: python3 .github/scripts/release.py plan --channel "$CHANNEL" --bump "$BUMP" | tee -a "$GITHUB_OUTPUT"
+
+  ci:
+    needs: plan
+    if: needs.plan.outputs.skip != 'true'
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    needs: [plan, ci]
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        # One entry per platform and processor the user chose.
+        include:
+          - { name: linux-x64, os: ubuntu-latest }
+          # - { name: windows-x64, os: windows-latest }
+          # - { name: macos-arm64, os: macos-latest }
+    steps:
+      - uses: actions/checkout@v7
+      - name: Stamp version and build
+        shell: bash
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+          PLATFORM: ${{ matrix.name }}
+        run: |
+          echo "TODO: write $VERSION into the manifest, build, and put the files to ship in dist/ with $PLATFORM in their names"
+          exit 1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: build-${{ matrix.name }}
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.plan.outputs.tag }}
+      PREVIOUS: ${{ needs.plan.outputs.previous }}
+      PRERELEASE: ${{ needs.plan.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v8
+        with:
+          path: release-files
+          merge-multiple: true # file names must differ between matrix builds
+      - name: Publish
+        run: |
+          python3 .github/scripts/release.py notes --tag "$TAG" --previous "$PREVIOUS" > "$RUNNER_TEMP/notes.md"
+          mapfile -d '' files < <(find release-files -type f -print0)
+          gh release create "$TAG" "${files[@]}" --target "$GITHUB_SHA" --title "$TAG" \
+            --notes-file "$RUNNER_TEMP/notes.md" --prerelease="$PRERELEASE"

@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  pull_request:
+  # Remove this push trigger if a release workflow already runs on push to main: it calls CI itself.
+  push:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  # The "ci-" prefix matters: when a release workflow calls this file, github.workflow is the caller's name.
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false # show every platform's result
+      matrix:
+        os: [ubuntu-latest] # add windows-latest, macos-latest if the user chose them
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install, lint, test, build
+        shell: bash
+        run: |
+          echo "TODO: replace with this project's real commands"
+          exit 1

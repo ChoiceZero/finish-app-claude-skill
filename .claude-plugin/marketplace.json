@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "choicezero-skills",
+  "description": "Claude Code skills by ChoiceZero.",
+  "owner": { "name": "ChoiceZero" },
+  "plugins": [
+    {
+      "name": "finish-app",
+      "source": "./",
+      "description": "Pick the missing pieces of an app from a checklist and have them built."
+    }
+  ]
+}

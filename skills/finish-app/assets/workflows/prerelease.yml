@@ -1,0 +1,29 @@
+name: Prerelease
+
+on:
+  # Keep the manual button whatever the other triggers are: it retries and makes test runs possible.
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Which part of the version to raise
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+  # push:
+  #   branches: [main]
+  # schedule:
+  #   - cron: "17 3 * * *"
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: release-prerelease
+
+jobs:
+  prerelease:
+    uses: ./.github/workflows/build-release.yml
+    with:
+      channel: beta # or nightly
+      bump: ${{ inputs.bump || 'patch' }}

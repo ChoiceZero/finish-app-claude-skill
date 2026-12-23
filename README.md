@@ -1,0 +1,47 @@
+# finish-app
+
+A [Claude Code](https://claude.com/claude-code) skill for the work left after an app works. It inspects your project, asks with checkboxes what to add, and builds only that.
+
+You can pick from:
+
+- **App**: about, setup, help and tutorial pages, open source licenses, developers, "Made with ❤️ in X", links (repository, website, developer, report a bug), support links, theming, app icon, languages, error and empty screens, privacy, permissions, data export/import/clear, statistics, update check, changelog
+- **Project**: README, LICENSE, CONTRIBUTING, code of conduct, security policy, issue templates, marketing site
+- **Automation**: CI, release and prerelease workflows for the platforms you choose, executable signing, Dependabot
+
+## Install
+
+```bash
+cp -r skills/finish-app ~/.claude/skills/
+```
+
+Once this repo is on GitHub, it also installs as a plugin:
+
+```bash
+claude plugin marketplace add <owner>/finish-app-claude-skill
+claude plugin install finish-app@choicezero-skills
+```
+
+## Use
+
+Run `/finish-app` in your project, or ask: "get this app ready to publish", "what is my project missing?", "add beta releases on every push".
+
+## Releases it sets up
+
+| | Version | Notes list PRs since | Runs |
+|---|---|---|---|
+| Stable | `0.0.1`, `0.0.2`, ... | last stable | manually or on push |
+| Prerelease | `0.0.2-beta.1` or `-nightly.1` | last prerelease | on push, nightly or manually |
+
+Calendar versions and minor or major bumps also work. The version comes from git tags.
+
+It asks which platforms to build for: Windows, macOS, Linux, Docker, Android, iOS or web. Certificates and passwords are always added by you, as GitHub secrets.
+
+## Development
+
+```bash
+python3 tests/test_release.py
+```
+
+## License
+
+[MIT](LICENSE)

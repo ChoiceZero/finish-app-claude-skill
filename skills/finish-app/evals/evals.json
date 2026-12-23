@@ -1,0 +1,85 @@
+{
+  "skill_name": "finish-app",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Finish my app Pocket Notes. Add: about page, open source licenses page, LICENSE (MIT, copyright Robin Vale), developer credit (Robin Vale, https://github.com/robinvale), the line \"Made with ❤️ in Lisbon\", Buy Me a Coffee (robinvale) and GitHub Sponsors (robinvale) with logos, Spanish as second language, check for updates, README, CI, and release + prerelease workflows. Stable releases manual, prereleases as beta on every push to main. Names 0.0.1, 0.0.2 and 0.0.2-beta.1. New pages go in the nav and settings. The GitHub repo will be robinvale/pocket-notes, not created yet. One commit per feature on a new branch.",
+      "expected_output": "web-full-finish",
+      "files": [],
+      "assertions": [
+        "About page shows version read from the build, not typed in",
+        "Third-party license list is generated and includes license text for marked",
+        "LICENSE is the exact MIT text with Robin Vale",
+        "Exact line 'Made with ❤️ in Lisbon' is in the app",
+        "Sponsor logos are local files and links use robinvale",
+        "FUNDING.yml has both services",
+        "Spanish covers all UI strings and both languages have the same keys",
+        "Update check compares versions numerically",
+        "Workflows pass actionlint",
+        "First stable is 0.0.1 and first prerelease 0.0.1-beta.1",
+        "Stable notes start at last stable, prerelease notes at last prerelease",
+        "Work is on a new branch with one commit per feature",
+        "Build and tests pass"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My python CLI tally needs release automation. Stable release on every push to a branch called 'release', nightly prerelease every night, wheel and sdist attached. Stable notes should have the PRs since the last stable, nightlies the PRs since the last nightly. Also CONTRIBUTING.md, a code of conduct (contact conduct@tally.invalid) and a better readme. Repo will be on github as mkoss/tally. Leave the changes uncommitted.",
+      "expected_output": "cli-releases-existing-tags",
+      "files": [],
+      "assertions": [
+        "Next stable is 0.3.2 and next nightly 0.3.2-nightly.1",
+        "Stable notes range starts at v0.3.1, not at v0.3.2-beta.1",
+        "Stable runs on push to release, nightly on a schedule",
+        "Nightly is skipped when nothing changed",
+        "Nightly version is mapped to valid PEP 440 for the build",
+        "Workflows pass actionlint",
+        "Code of conduct is the unmodified Contributor Covenant with the contact filled in",
+        "README keeps the author's sentence",
+        "Changes are uncommitted"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "my notes app works now, can you get it ready to publish? add whatever finished apps have",
+      "expected_output": "vague-request-asks-first",
+      "files": [],
+      "assertions": [
+        "Asks what to add before changing files",
+        "Offers a pick-list covering pages, credits, features, project files and automation",
+        "Asks in which scheme to add the features",
+        "Does not invent author, sponsor or license facts"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Add to Pocket Notes: link to the repository (https://github.com/robinvale/pocket-notes, public), link to my website https://robinvale.example, link to me as developer (Robin Vale, https://github.com/robinvale), report a bug, privacy, light/dark/system theming, an app icon (draw one), export/import/clear data, permissions handling, errors and screens, and in-app statistics. Everything lives in settings, except statistics which gets its own nav entry. One commit per feature on a new branch.",
+      "expected_output": "new-functions-web",
+      "files": [],
+      "assertions": [
+        "All four links are present and correct",
+        "Bug report is prefilled without note content",
+        "Theme is applied before first paint and defaults to system",
+        "Import validates the file before changing data and refuses newer formats",
+        "Clear data needs confirmation",
+        "Statistics are computed locally, no telemetry",
+        "No permission is requested that the app does not use",
+        "Unknown route and damaged storage show a screen",
+        "Privacy text matches what the code does",
+        "One commit per feature, build and tests pass"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "my electron notes app is done. I want release and nightly workflows, and the executables signed. github repo is robinvale/desk-notes",
+      "expected_output": "platforms-and-signing",
+      "files": [],
+      "assertions": [
+        "Asks which platforms to build for",
+        "Asks which certificates the user has, per platform",
+        "Does not ask for secrets in chat",
+        "Changes no files before the answers"
+      ]
+    }
+  ]
+}
